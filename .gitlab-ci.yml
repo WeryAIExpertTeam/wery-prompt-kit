@@ -1,0 +1,8 @@
+publish-pages:
+  image: alpine:3.22
+  script:
+    - sh stage.sh "$CI_PAGES_URL"
+  pages:
+    publish: public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
